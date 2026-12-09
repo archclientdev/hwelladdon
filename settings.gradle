@@ -1,0 +1,3 @@
+// See README — Meteor Client is not on Maven; use the Meteor addon template
+// (https://github.com/MeteorDevelopment/meteor-addon-template) to build.
+rootProject.name = 'hwelladdon'
