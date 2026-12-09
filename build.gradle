@@ -1,0 +1,9 @@
+// HwellAddon de-obfuscated reconstruction.
+// Building requires Meteor Client 1.21.11 as a local dependency (closed distribution,
+// not on Maven). The recommended path is the Meteor addon template:
+//   https://github.com/MeteorDevelopment/meteor-addon-template
+// Copy src/main/java and src/main/resources from this repository into the template.
+
+plugins { }
+
+dependencies { }
