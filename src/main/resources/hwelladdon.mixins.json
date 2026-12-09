@@ -1,0 +1,1 @@
+{"required":true,"minVersion":"0.8","package":"com.hwell.hwelladdon.mixin","compatibilityLevel":"JAVA_21","refmap":"hwelladdon.refmap.json","client":["ExampleMixin","TridentItemMixin","CameraMixin","MouseMixin"],"injectors":{"defaultRequire":1}}
