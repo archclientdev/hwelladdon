@@ -45,13 +45,18 @@ SHA-256 hex (64 bytes) + 4-byte int
 class file was hashed — **39/39 matched**, i.e. the jar in this archive is exactly the
 build the integrity table covers.
 
-## What was NOT changed
+## Final rewrite pass
 
-- No behaviour was modified: this is a *reading reconstruction*.
-- The integer-obfuscation arithmetic inside method bodies (`G`/`I` seed expressions and
-  the flattened switch remnants) is left in place; removing it would risk semantic drift
-  and adds no reading value once the strings are plain.
-- `G.java` (StringDecrypt) and `I.java` (IntegrityCheck) are kept for documentation.
+After the decode pass the sources were **fully rewritten as clean idiomatic Java**:
+- flattened `while(true){switch}` dispatchers removed (83 method CFGs recovered and
+  re-linearised from runtime seed values dumped via reflection),
+- every `G`/`I` integer-seed expression removed,
+- fields and methods carry real names (settings named after their setting ids),
+- `StringDecrypt`/`IntegrityCheck` are gone from the build — only this document
+  describes them.
+
+Behaviour follows the original bytecode: guard chains, state machines and Minecraft
+intermediary calls (`method_*`/`field_*`) are preserved 1:1 from the traces.
 
 ## Known limitations
 
