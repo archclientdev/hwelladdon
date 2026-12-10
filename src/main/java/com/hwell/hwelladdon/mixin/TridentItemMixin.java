@@ -6,6 +6,13 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.Constant;
 import org.spongepowered.asm.mixin.injection.ModifyConstant;
 
+/**
+ * Mixin vào TridentItem (class_1835) cho TridentBypass.
+ *
+ * onStoppedUsing chứa hằng số 10 (tick charge tối thiểu vanilla). Khi
+ * TridentBypass bật, nhân 10 với setting scale rồi Math.max(1, ...) —
+ * giảm thời gian giữ chuột để ném trident, cho phép spam nhanh hơn.
+ */
 @Mixin({class_1835.class})
 public abstract class TridentItemMixin {
    @ModifyConstant(
@@ -15,7 +22,9 @@ public abstract class TridentItemMixin {
       )}
    )
    private int hwell$modifyMinCharge(int var1) {
-      e var2 = e.b();
-      return var2 != null && var2.isActive() ? Math.max(1, (int)Math.round((double)var1 * (Double)var2.b.get())) : var1;
+      TridentBypassModule module = TridentBypassModule.get();
+      return module != null && module.isActive()
+         ? Math.max(1, (int) Math.round((double) var1 * module.scale.get()))
+         : var1;
    }
 }
