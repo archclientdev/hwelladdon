@@ -15,10 +15,10 @@ layer was reversed and documented; the sources here read naturally again — all
 encrypted strings were decrypted with the jar's own bootstrap methods and are now plain
 literals, and all 39 classes carry their real names.
 
-> **Note** — the sources are a *reading reconstruction*: the arithmetic/integer
-> obfuscation fields (the `G`/`I` xor-seed machinery) are kept as-is inside method
-> bodies so that behaviour stays faithful to the original bytecode. The addon's own
-> string layer is fully decoded. See [docs/DEOBFUSCATION.md](docs/DEOBFUSCATION.md).
+> **Note** — the sources are a **fully de-obfuscated rewrite**: every flattened
+> dispatcher, integer seed (`G`/`I`) and encrypted string has been removed and
+> rewritten as idiomatic linear Java with real names. Behaviour follows the
+> original bytecode traces (see [docs/DEOBFUSCATION.md](docs/DEOBFUSCATION.md)).
 
 ## Modules (15)
 
@@ -47,7 +47,7 @@ Chi tiết từng module và các enum/setting: [docs/MODULES.md](docs/MODULES.m
 ## Repository layout
 
 ```text
-src/main/java/       de-obfuscated sources (com.hwell.hwelladdon.* — modules/mixin)
+src/main/java/       fully rewritten sources — no obfuscation, real names (36 files)
 src/main/resources/  fabric.mod.json, mixin configs, refmap, assets
 docs/DEOBFUSCATION.md  how the Stringer protection was reversed
 docs/MODULES.md        module & enum reference
